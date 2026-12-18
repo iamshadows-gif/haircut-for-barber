@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/*
+  Brand tokens. The values are the defaults; src/App.tsx re-applies them at runtime
+  from salonConfig.brandColors so a new salon only has to edit the config file.
+*/
+@theme {
+  --color-espresso: #211c19;
+  --color-ivory: #faf7f2;
+  --color-gold: #c5a47e;
+  --color-gold-deep: #8a6a43; /* gold tuned for readable text on light backgrounds */
+  --color-nude: #e8dcd1;
+  --color-taupe: #80746b;
+  --color-taupe-dark: #62574f; /* taupe tuned for small body text (WCAG AA) */
+
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-espresso);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 3px;
+}
+
+.dark-surface :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+/* Reserve space for the fixed mobile action bar so it never covers content */
+.has-mobile-bar {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .has-mobile-bar {
+    padding-bottom: 0;
+  }
+}
+
+/* Hide scrollbar on horizontal carousels */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
